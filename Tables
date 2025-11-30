@@ -77,32 +77,99 @@ CREATE INDEX idx_property_location ON Properties(location_id);
 CREATE INDEX idx_reservation_dates ON Reservations(check_in, check_out);
 CREATE INDEX idx_reviews_property ON Reviews(property_id);
 
-INSERT INTO Users (first_name, last_name, email, phone, role)
-VALUES
+INSERT INTO Users (first_name, last_name, email, phone, role) VALUES
+('Laura', 'Gomez', 'laura.gomez@lodgr.com', '801-555-1010', 'guest'),
+('Marcus', 'Hill', 'marcus.hill@lodgr.com', '801-555-2020', 'guest'),
+('Sophie', 'Turner', 'sophie.turner@lodgr.com', '801-555-3030', 'host'),
+('Brian', 'Cooper', 'brian.cooper@lodgr.com', '801-555-4040', 'guest'),
+('Emily', 'Stone', 'emily.stone@lodgr.com', '801-555-5050', 'host'),
+('Zack', 'Frost', 'zack.frost@lodgr.com', '801-555-6060', 'guest'),
+('Helen', 'Wu', 'helen.wu@lodgr.com', '801-555-7070', 'host'),
+('Nina', 'Lopez', 'nina.lopez@lodgr.com', '801-555-8080', 'guest'),
+('Oliver', 'Grant', 'oliver.grant@lodgr.com', '801-555-9090', 'host'),
+('Derek', 'Shaw', 'derek.shaw@lodgr.com', '801-555-1111', 'guest'),
+('Fiona', 'Cruz', 'fiona.cruz@lodgr.com', '801-555-1212', 'guest'),
+('Tyler', 'Adams', 'tyler.adams@lodgr.com', '801-555-1313', 'host'),
 ('Jed', 'Smith', 'Jed@lodgr.com', '801-111-2222', 'host'),
 ('Med', 'Brown', 'Med@lodgr.com', '801-222-3333', 'guest'),
 ('Fed', 'Baker', 'Fed@lodgr.com', '801-333-4444', 'guest');
 
 
-INSERT INTO Locations (city, state, country)
-VALUES 
+INSERT INTO Locations (city, state, country) VALUES
+('Phoenix', 'AZ', 'USA'),
+('Denver', 'CO', 'USA'),
+('Austin', 'TX', 'USA'),
+('Chicago', 'IL', 'USA'),
+('Orlando', 'FL', 'USA'),
+('Portland', 'OR', 'USA'),
+('San Francisco', 'CA', 'USA'),
+('San Diego', 'CA', 'USA'),
+('Boston', 'MA', 'USA'),
+('Dallas', 'TX', 'USA'),
+('Houston', 'TX', 'USA'),
+('Atlanta', 'GA', 'USA'),
 ('Los Angeles', 'CA', 'USA'),
 ('Seattle', 'WA', 'USA'),
 ('Salt Lake City', 'UT', 'USA');
 
-INSERT INTO Properties (host_id, location_id, property_name, description, price_per_night, max_guests)
-VALUES
-(1, 1, 'Downtown LA Loft', 'Modern apartment near city center.', 150.00, 2),
-(1, 2, 'Cozy Seattle Cabin', 'Quiet getaway in woods.', 120.00, 4);
+INSERT INTO Properties (host_id, location_id, property_name, description, price_per_night, max_guests) VALUES
+(13, 13, 'Downtown LA Loft', 'Modern apartment near city center.', 150.00, 2),
+(3, 14, 'Cozy Seattle Cabin', 'Quiet getaway in woods.', 120.00, 4),
+(5, 15, 'Salt Lake Cottage', 'Small cottage near the mountains.', 110.00, 3),
+(7, 4, 'Chicago Apartment', 'City apartment with lake view.', 180.00, 2),
+(9, 5, 'Orlando Family House', 'Perfect for visiting theme parks.', 220.00, 6),
+(12, 6, 'Portland Studio', 'Minimalist studio downtown.', 95.00, 2),
+(13, 7, 'San Francisco Flat', 'Bright flat in the Mission District.', 250.00, 3),
+(3, 8, 'San Diego Beachfront', 'Steps away from the beach.', 275.00, 4),
+(5, 9, 'Boston Historic Home', 'Classic architecture near downtown.', 200.00, 5),
+(7, 10, 'Dallas Ranch Home', 'Cozy ranch-style home.', 140.00, 4),
+(9, 11, 'Houston Condo', 'Modern condo with great amenities.', 165.00, 3),
+(12, 12, 'Atlanta Bungalow', 'Charming southern-style bungalow.', 130.00, 3),
+(13, 13, 'LA Guesthouse', 'Guesthouse behind main home.', 160.00, 2),
+(3, 14, 'Seattle Lake Cabin', 'Cabin overlooking the lake.', 190.00, 5),
+(5, 15, 'Utah Mountain Retreat', 'Cabin surrounded by nature.', 210.00, 6);
 
-INSERT INTO Reservations (property_id, guest_id, check_in, check_out, total_price, status)
-VALUES
-(1, 2, '2025-12-10', '2025-12-15', 750.00, 'confirmed');
+INSERT INTO Reservations (property_id, guest_id, check_in, check_out, total_price, status) VALUES
+(1, 2, '2025-12-10', '2025-12-15', 750.00, 'confirmed'),
+(2, 1, '2025-06-01', '2025-06-05', 480.00, 'confirmed'),
+(3, 4, '2025-04-10', '2025-04-14', 440.00, 'completed'),
+(4, 6, '2025-03-15', '2025-03-18', 270.00, 'completed'),
+(5, 8, '2025-05-20', '2025-05-25', 1250.00, 'pending'),
+(6, 10, '2025-07-01', '2025-07-04', 285.00, 'confirmed'),
+(7, 11, '2025-08-10', '2025-08-15', 1100.00, 'completed'),
+(8, 2, '2025-09-02', '2025-09-06', 380.00, 'cancelled'),
+(9, 4, '2025-10-11', '2025-10-14', 495.00, 'confirmed'),
+(10, 6, '2025-11-01', '2025-11-03', 260.00, 'completed'),
+(11, 8, '2025-12-05', '2025-12-10', 800.00, 'completed'),
+(12, 10, '2025-12-20', '2025-12-22', 380.00, 'pending'),
+(13, 11, '2026-01-10', '2026-01-14', 840.00, 'completed'),
+(14, 14, '2026-02-01', '2026-02-05', 640.00, 'completed'),
+(15, 15, '2026-03-03', '2026-03-07', 520.00, 'confirmed');
 
-INSERT INTO Payments (reservation_id, amount, method, payment_status)
-VALUES 
-(1, 750.00, 'credit_card', 'completed');
 
-INSERT INTO Reviews (property_id, guest_id, rating, comment)
-VALUES 
-(1, 2, 5, 'Highly recommend.');
+INSERT INTO Payments (reservation_id, amount, method, payment_status) VALUES
+(1, 750.00, 'credit_card', 'completed'),
+(2, 480.00, 'credit_card', 'completed'),
+(3, 440.00, 'paypal', 'completed'),
+(4, 270.00, 'credit_card', 'completed'),
+(5, 1250.00, 'bank_transfer', 'pending'),
+(6, 285.00, 'credit_card', 'completed'),
+(7, 1100.00, 'paypal', 'completed'),
+(8, 380.00, 'credit_card', 'refunded'),
+(9, 495.00, 'credit_card', 'completed'),
+(10, 260.00, 'paypal', 'completed'),
+(11, 800.00, 'credit_card', 'completed'),
+(12, 380.00, 'credit_card', 'pending'),
+(13, 840.00, 'bank_transfer', 'completed'),
+(14, 640.00, 'credit_card', 'completed'),
+(15, 520.00, 'paypal', 'completed');
+
+
+INSERT INTO Reviews (property_id, guest_id, rating, comment) VALUES
+(3, 4, 5, 'Perfect cabin, will book again.'),
+(4, 6, 4, 'Nice place but parking was limited.'),
+(7, 11, 5, 'Beautiful home and friendly host.'),
+(10, 6, 5, 'Very clean and comfortable.'),
+(11, 8, 5, 'Amazing host, highly recommend.'),
+(13, 11, 4, 'Scenic and quiet stay.'),
+(14, 14, 5, 'Absolutely loved it.');
